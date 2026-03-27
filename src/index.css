@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -7,46 +7,42 @@
 @layer base {
   :root {
     --background: 0 0% 4%;
-    --foreground: 0 0% 95%;
+    --foreground: 0 0% 96%;
 
     --card: 0 0% 7%;
-    --card-foreground: 0 0% 95%;
+    --card-foreground: 0 0% 96%;
 
     --popover: 0 0% 7%;
-    --popover-foreground: 0 0% 95%;
+    --popover-foreground: 0 0% 96%;
 
     --primary: 82 100% 55%;
     --primary-foreground: 0 0% 4%;
 
-    --secondary: 0 0% 12%;
-    --secondary-foreground: 0 0% 95%;
+    --secondary: 0 0% 11%;
+    --secondary-foreground: 0 0% 96%;
 
     --muted: 0 0% 14%;
-    --muted-foreground: 0 0% 55%;
+    --muted-foreground: 0 0% 50%;
 
     --accent: 82 100% 55%;
     --accent-foreground: 0 0% 4%;
 
     --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 95%;
+    --destructive-foreground: 0 0% 96%;
 
-    --border: 0 0% 15%;
-    --input: 0 0% 15%;
+    --border: 0 0% 13%;
+    --input: 0 0% 13%;
     --ring: 82 100% 55%;
 
     --radius: 1rem;
 
-    --neon-glow: 0 0 20px hsl(82 100% 55% / 0.3), 0 0 60px hsl(82 100% 55% / 0.1);
-    --glass-bg: hsl(0 0% 100% / 0.05);
-    --glass-border: hsl(0 0% 100% / 0.08);
-
     --sidebar-background: 0 0% 6%;
-    --sidebar-foreground: 0 0% 95%;
+    --sidebar-foreground: 0 0% 96%;
     --sidebar-primary: 82 100% 55%;
     --sidebar-primary-foreground: 0 0% 4%;
     --sidebar-accent: 0 0% 12%;
-    --sidebar-accent-foreground: 0 0% 95%;
-    --sidebar-border: 0 0% 15%;
+    --sidebar-accent-foreground: 0 0% 96%;
+    --sidebar-border: 0 0% 13%;
     --sidebar-ring: 82 100% 55%;
   }
 }
@@ -54,26 +50,44 @@
 @layer base {
   * {
     @apply border-border;
+    -webkit-tap-highlight-color: transparent;
   }
 
   body {
     @apply bg-background text-foreground font-body antialiased;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   h1, h2, h3, h4, h5, h6 {
     @apply font-display;
   }
+
+  /* Hide all scrollbars globally */
+  * {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  *::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 @layer utilities {
   .glass {
-    background: var(--glass-bg);
-    border: 1px solid var(--glass-border);
-    backdrop-filter: blur(20px);
+    background: hsl(0 0% 100% / 0.04);
+    border: 1px solid hsl(0 0% 100% / 0.07);
+    backdrop-filter: blur(24px);
+  }
+
+  .glass-strong {
+    background: hsl(0 0% 100% / 0.08);
+    border: 1px solid hsl(0 0% 100% / 0.1);
+    backdrop-filter: blur(40px);
   }
 
   .neon-glow {
-    box-shadow: var(--neon-glow);
+    box-shadow: 0 0 20px hsl(82 100% 55% / 0.15), 0 0 60px hsl(82 100% 55% / 0.05);
   }
 
   .text-gradient {
@@ -81,23 +95,11 @@
     background-image: linear-gradient(135deg, hsl(82 100% 55%), hsl(82 100% 75%));
   }
 
-  .bg-gradient-hero {
-    background: linear-gradient(180deg, hsl(0 0% 4%) 0%, hsl(82 100% 55% / 0.05) 50%, hsl(0 0% 4%) 100%);
-  }
-
   .bg-gradient-card {
-    background: linear-gradient(135deg, hsl(0 0% 8%) 0%, hsl(0 0% 5%) 100%);
+    background: linear-gradient(145deg, hsl(0 0% 9%) 0%, hsl(0 0% 5%) 100%);
   }
 
   .svg-pattern {
-    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-  }
-
-  .price-drop {
-    @apply text-primary font-semibold;
-  }
-
-  .store-badge {
-    @apply glass rounded-lg px-3 py-2 text-sm;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
   }
 }
