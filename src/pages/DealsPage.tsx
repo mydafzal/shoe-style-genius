@@ -11,60 +11,48 @@ const DealsPage = () => {
   const dealsShoes = shoes.filter((s) => s.oldPrice);
 
   return (
-    <div className="min-h-screen bg-background svg-pattern pb-24">
-      <div className="px-5 pt-12 pb-4">
-        <h1 className="text-xl font-display font-bold text-foreground">Deals</h1>
-        <p className="text-xs text-muted-foreground mt-0.5">Live discounts from all stores</p>
+    <div className="min-h-screen bg-background svg-pattern pb-24 overflow-x-hidden">
+      <div className="px-5 pt-14 pb-3">
+        <h1 className="text-2xl font-display font-extrabold text-foreground tracking-tight">Deals</h1>
+        <p className="text-[11px] text-muted-foreground mt-0.5 font-body">Live discounts from all stores</p>
       </div>
 
-      {/* Featured Deal Banner */}
-      <div className="px-5 mb-6">
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="rounded-3xl bg-gradient-to-r from-primary/20 via-primary/5 to-transparent border border-primary/20 p-5 relative overflow-hidden"
-        >
-          <svg className="absolute -right-10 -bottom-10 opacity-10" width="150" height="150" viewBox="0 0 150 150">
-            <circle cx="75" cy="75" r="70" fill="hsl(82 100% 55%)" />
+      {/* Flash Deal Banner */}
+      <div className="px-5 mb-7">
+        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
+          className="rounded-[24px] bg-gradient-to-br from-primary/15 via-primary/5 to-transparent border border-primary/15 p-5 relative overflow-hidden">
+          <svg className="absolute -right-8 -bottom-8 opacity-[0.06]" width="130" height="130" viewBox="0 0 130 130">
+            <circle cx="65" cy="65" r="60" fill="hsl(82 100% 55%)" />
           </svg>
           <div className="flex items-center gap-2 mb-2">
-            <Zap size={16} className="text-primary" />
-            <span className="text-xs text-primary font-bold uppercase tracking-widest">Flash Deal</span>
+            <Zap size={14} className="text-primary" />
+            <span className="text-[9px] text-primary font-display font-bold uppercase tracking-[0.2em]">Flash Deal</span>
           </div>
-          <h2 className="text-lg font-display font-bold text-foreground">Save up to 40% Today</h2>
-          <p className="text-xs text-muted-foreground mt-1">AI found {dealsShoes.length} shoes with price drops across multiple stores</p>
-          <div className="flex items-center gap-2 mt-3 text-xs text-muted-foreground">
-            <Clock size={12} />
-            <span>Ends in 14:32:08</span>
+          <h2 className="text-[18px] font-display font-extrabold text-foreground tracking-tight">Save up to 40% Today</h2>
+          <p className="text-[11px] text-muted-foreground mt-1 font-body">AI found {dealsShoes.length} shoes with price drops</p>
+          <div className="flex items-center gap-2 mt-3 text-[11px] text-muted-foreground font-body">
+            <Clock size={11} /><span>Ends in 14:32:08</span>
           </div>
         </motion.div>
       </div>
 
-      {/* Store Sales Grid */}
+      {/* Store Sales */}
       <div className="px-5 mb-8">
         <SectionHeader title="Store Sales" subtitle="Deals by retailer" />
         <div className="grid grid-cols-2 gap-3">
           {deals.map((deal, i) => (
-            <motion.div
-              key={deal.store}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.05 }}
-              whileTap={{ scale: 0.97 }}
-              className={`rounded-2xl p-4 bg-gradient-to-br ${deal.color} cursor-pointer relative overflow-hidden`}
-            >
-              <svg className="absolute -bottom-2 -right-2 opacity-20" width="50" height="50" viewBox="0 0 50 50">
-                <circle cx="25" cy="25" r="23" fill="white" />
-              </svg>
+            <motion.div key={deal.store} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}
+              whileTap={{ scale: 0.96 }}
+              className={`rounded-[20px] p-4 bg-gradient-to-br ${deal.color} cursor-pointer relative overflow-hidden`}>
+              <svg className="absolute -bottom-2 -right-2 opacity-20" width="45" height="45" viewBox="0 0 45 45"><circle cx="22" cy="22" r="20" fill="white" /></svg>
               <div className="flex items-center gap-1.5 mb-1">
-                <Tag size={12} className="text-foreground/80" />
-                <p className="text-xs font-medium text-foreground/80">{deal.store}</p>
+                <Tag size={10} className="text-foreground/70" />
+                <p className="text-[10px] font-display font-medium text-foreground/70">{deal.store}</p>
               </div>
-              <p className="text-sm font-display font-bold text-foreground">{deal.discount}</p>
-              <p className="text-[10px] text-foreground/60 mt-2">{deal.count} shoes on sale</p>
-              <div className="flex items-center gap-1 mt-2 text-foreground/80">
-                <span className="text-[10px]">Shop</span>
-                <ArrowRight size={10} />
+              <p className="text-[13px] font-display font-bold text-foreground leading-tight">{deal.discount}</p>
+              <p className="text-[9px] text-foreground/50 mt-2 font-body">{deal.count} shoes on sale</p>
+              <div className="flex items-center gap-1 mt-2 text-foreground/70">
+                <span className="text-[9px] font-display">Shop</span><ArrowRight size={9} />
               </div>
             </motion.div>
           ))}
@@ -73,37 +61,29 @@ const DealsPage = () => {
 
       {/* Limited Time */}
       <div className="px-5 mb-8">
-        <SectionHeader title="Limited Time Offers" subtitle="Ending soon — act fast" />
-        <div className="space-y-3">
+        <SectionHeader title="Limited Time Offers" subtitle="Ending soon" />
+        <div className="space-y-2.5">
           {dealsShoes.map((shoe) => {
             const savings = shoe.oldPrice! - shoe.price;
             const pct = Math.round((savings / shoe.oldPrice!) * 100);
             return (
-              <motion.div
-                key={shoe.id}
-                whileTap={{ scale: 0.98 }}
-                onClick={() => navigate(`/product/${shoe.id}`)}
-                className="glass rounded-2xl p-4 cursor-pointer"
-              >
+              <motion.div key={shoe.id} whileTap={{ scale: 0.98 }} onClick={() => navigate(`/product/${shoe.id}`)}
+                className="glass rounded-[18px] p-4 cursor-pointer">
                 <div className="flex items-center gap-3">
-                  <div className="w-16 h-16 rounded-xl bg-secondary flex items-center justify-center">
-                    <img src={shoe.image} alt={shoe.name} className="w-14 h-14 object-contain" loading="lazy" />
+                  <div className="w-14 h-14 rounded-xl bg-secondary/60 flex items-center justify-center flex-shrink-0">
+                    <img src={shoe.image} alt={shoe.name} className="w-11 h-11 object-contain" loading="lazy" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-display font-semibold text-foreground truncate">{shoe.name}</p>
-                    <p className="text-[10px] text-muted-foreground">{shoe.brand} · {shoe.stores.length} stores</p>
+                    <p className="text-[13px] font-display font-semibold text-foreground truncate">{shoe.name}</p>
+                    <p className="text-[10px] text-muted-foreground font-body">{shoe.brand} · {shoe.stores.length} stores</p>
                     <div className="flex items-center gap-2 mt-1">
-                      <span className="text-sm font-bold text-primary">${shoe.price}</span>
-                      <span className="text-xs text-muted-foreground line-through">${shoe.oldPrice}</span>
-                      <span className="text-[10px] bg-primary/10 text-primary px-1.5 py-0.5 rounded-full font-bold">
-                        -{pct}%
-                      </span>
+                      <span className="text-[13px] font-display font-bold text-primary">${shoe.price}</span>
+                      <span className="text-[11px] text-muted-foreground line-through">${shoe.oldPrice}</span>
+                      <span className="text-[9px] bg-primary/10 text-primary px-2 py-0.5 rounded-full font-display font-bold">-{pct}%</span>
                     </div>
                   </div>
-                  <div className="flex flex-col items-end gap-1">
-                    <div className="flex items-center gap-1 text-[10px] text-muted-foreground">
-                      <Clock size={10} /> 14h left
-                    </div>
+                  <div className="flex items-center gap-1 text-[10px] text-muted-foreground font-body flex-shrink-0">
+                    <Clock size={10} /> 14h
                   </div>
                 </div>
               </motion.div>
@@ -113,12 +93,10 @@ const DealsPage = () => {
       </div>
 
       {/* All Deals */}
-      <div className="px-5 mb-8">
-        <SectionHeader title="All Deals" />
-        <div className="flex gap-3 overflow-x-auto scrollbar-hide pb-2">
-          {shoes.map((shoe) => (
-            <ShoeCard key={shoe.id} {...shoe} />
-          ))}
+      <div className="mb-8">
+        <div className="px-5"><SectionHeader title="All Deals" /></div>
+        <div className="flex gap-3 overflow-x-auto pl-5 pr-3 pb-1">
+          {shoes.map((shoe) => <ShoeCard key={shoe.id} {...shoe} />)}
         </div>
       </div>
 

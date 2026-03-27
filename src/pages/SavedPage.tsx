@@ -4,23 +4,15 @@ import ShoeCard from "@/components/ShoeCard";
 import { shoes } from "@/data/shoes";
 
 const SavedPage = () => (
-  <div className="min-h-screen bg-background svg-pattern pb-24">
-    <div className="px-5 pt-12 pb-4">
-      <h1 className="text-xl font-display font-bold text-foreground">Saved</h1>
-      <p className="text-xs text-muted-foreground mt-0.5">Your wishlist</p>
+  <div className="min-h-screen bg-background svg-pattern pb-24 overflow-x-hidden">
+    <div className="px-5 pt-14 pb-3">
+      <h1 className="text-2xl font-display font-extrabold text-foreground tracking-tight">Saved</h1>
+      <p className="text-[11px] text-muted-foreground mt-0.5 font-body">Your wishlist</p>
     </div>
-    <div className="px-5">
+    <div className="px-5 mt-3">
       <div className="grid grid-cols-2 gap-3">
-        {shoes.slice(0, 4).map((shoe) => (
-          <ShoeCard key={shoe.id} {...shoe} />
-        ))}
+        {shoes.slice(0, 4).map((shoe) => <ShoeCard key={shoe.id} {...shoe} />)}
       </div>
-      {shoes.length === 0 && (
-        <div className="text-center py-20">
-          <Heart size={40} className="mx-auto text-muted-foreground mb-3" />
-          <p className="text-sm text-muted-foreground">No saved shoes yet</p>
-        </div>
-      )}
     </div>
     <BottomNav />
   </div>
